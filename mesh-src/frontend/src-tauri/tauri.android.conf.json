@@ -1,0 +1,12 @@
+{
+  "identifier": "app.tessara.android",
+  "productName": "Tessara",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Tessara"
+      }
+    ]
+  }
+}

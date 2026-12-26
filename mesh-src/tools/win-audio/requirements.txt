@@ -1,0 +1,15 @@
+# Windows voice helpers (tools/win-audio).
+#
+# apm_duplex.py  — WebRTC audio processing module (AEC + NS + AGC), Windows wheel
+# dfn_duplex.py  — DeepFilterNet3 real-time denoiser, ONNX graphs + DeepFilterLib
+#
+# DeepFilterNet 0.5.6 on PyPI pulls torch/torchaudio and is not used here: the ONNX export of
+# the model runs in onnxruntime instead, which keeps the install small and avoids the
+# torchaudio>=2.9 incompatibility of the torch package.
+
+aec-audio-processing==1.0.1
+deepfilterlib==0.5.6
+numpy
+onnx
+onnxruntime==1.32.0
+sounddevice==0.5.6

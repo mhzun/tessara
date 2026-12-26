@@ -1,0 +1,14 @@
+node_modules/
+dist/
+out/
+.wrangler/
+*.log
+.env
+worker/wrangler.production.toml
+deploy/docker/*.tar
+deploy/docker/*.tar.gz
+# 安卓：分发用的 APK 与签名口令不进仓库（密钥文件本身放在仓库外）。
+deploy/android/*.apk
+frontend/src-tauri/gen/android/key.properties
+frontend/src-tauri/gen/android/keystore.properties
+*.jks

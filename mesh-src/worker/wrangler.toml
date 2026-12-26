@@ -1,0 +1,20 @@
+# 这是示例配置（不含任何线上域名）。
+# 线上部署用的是 wrangler.production.toml（已加入 .gitignore）：`npx wrangler deploy --config wrangler.production.toml`。
+name = "mesh-relay"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# routes = [{ pattern = "relay.example.com/*", zone_name = "example.com" }]
+
+[observability]
+enabled = false
+
+# 房间用的 Durable Object：一个公开房间号对应一个实例。
+[[durable_objects.bindings]]
+name = "ROOM_DO"
+class_name = "RoomDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomDO"]

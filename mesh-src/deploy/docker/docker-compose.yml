@@ -1,0 +1,56 @@
+# Tessara 编排文件：一条命令起服务（页面 + 后端同源，监听 8080）。
+#
+#   docker compose up -d            用已有的镜像（`docker load` 进来的，或构建出来的）
+#   docker compose --profile tls up -d   额外起 Caddy，按 TESSARA_DOMAIN 自动申请证书（需要 80/443 端口）
+#
+# 镜像不在本机时先加载分发包：docker load -i tessara-0.10.0.tar.gz
+# 从源码构建：docker build -f deploy/docker/Dockerfile -t tessara:0.10.0 ../..
+
+services:
+  tessara:
+    image: tessara:0.10.0
+    container_name: tessara
+    restart: unless-stopped
+    ports:
+      - "${TESSARA_PORT:-8080}:8080"
+    environment:
+      # 中继端点（可留空）：Cloudflare Worker 的地址，页面会把它显示成可选的连接方式。
+      MESH_CF_RELAY: ${MESH_CF_RELAY:-}
+      # 前后端分开部署时才需要：自建后端对外的地址（默认与页面同源）。
+      # MESH_SELF_RELAY: ${MESH_SELF_RELAY:-}
+      # 打洞用的 STUN（逗号分隔；留空用内置的三个）。
+      MESH_STUN_SERVERS: ${MESH_STUN_SERVERS:-}
+      # TURN（可选）：打不通 P2P 时走 UDP 中继。
+      MESH_TURN_URL: ${MESH_TURN_URL:-}
+      MESH_TURN_USER: ${MESH_TURN_USER:-}
+      MESH_TURN_PASS: ${MESH_TURN_PASS:-}
+      # 允许跨域访问后端的页面来源（逗号分隔；默认 *）。同源部署用不到。
+      MESH_ALLOWED_ORIGINS: ${MESH_ALLOWED_ORIGINS:-*}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+  # 可选：HTTPS。设置 TESSARA_DOMAIN 后，Caddy 会自动申请并续期证书，并把请求（含 WebSocket）转给 tessara。
+  caddy:
+    image: caddy:2-alpine
+    container_name: tessara-caddy
+    profiles: ["tls"]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      TESSARA_DOMAIN: ${TESSARA_DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - tessara
+
+volumes:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,4 @@
+# Caddy：按 TESSARA_DOMAIN 自动申请证书，把 HTTP 与 WebSocket 都转给容器里的 tessara。
+{$TESSARA_DOMAIN:localhost} {
+	reverse_proxy tessara:8080
+}

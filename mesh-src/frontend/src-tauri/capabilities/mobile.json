@@ -1,0 +1,7 @@
+{
+  "identifier": "mobile",
+  "description": "安卓：核心能力与文件对话框（全局快捷键与开机自启只在桌面可用）",
+  "platforms": ["android", "iOS"],
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:default"]
+}

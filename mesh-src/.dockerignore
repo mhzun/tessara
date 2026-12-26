@@ -1,0 +1,12 @@
+# 构建镜像时不需要的东西（都排除掉，减小构建上下文）。
+**/node_modules
+**/bin
+**/obj
+**/out
+**/dist
+**/.wrangler
+**/.git
+**/*.log
+**/*.zip
+**/*.tar
+**/*.tar.gz

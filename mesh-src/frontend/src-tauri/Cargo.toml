@@ -1,0 +1,33 @@
+[package]
+name = "tessara-desktop"
+version = "0.9.4"
+description = "Tessara 桌面壳：托盘常驻、端口映射转发、启动游戏、全局快捷键、防多开"
+edition = "2021"
+
+[lib]
+name = "tessara_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "net", "io-util", "rt-multi-thread", "sync", "time"] }
+
+# 桌面专属插件：安卓 / iOS 上不编译（它们依赖只在桌面可用的系统能力）。
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-autostart = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+
+# 安卓原生 UDP 通道要枚举网卡地址（getifaddrs）。
+[target.'cfg(target_os = "android")'.dependencies]
+libc = "0.2"
+
+# 链接阶段是大头：thin LTO 足够小（几 MB），链接时间比 fat LTO 短得多。
+[profile.release]
+lto = "thin"
+codegen-units = 1

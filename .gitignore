@@ -1,0 +1,13 @@
+keys/
+mesh-src/out/
+**/bin/
+**/obj/
+**/target/
+node_modules/
+dist/
+*.tar.gz
+*.zip
+.screenshots/
+.trae-html-share-packages/
+.workbuddy-ai/
+/package-lock.json

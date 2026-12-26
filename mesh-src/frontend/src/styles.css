@@ -1,0 +1,280 @@
+@import 'tailwindcss';
+
+/* `dark:` follows <html data-theme="dark">. The whole kit reads its theme from here. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.5;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.5;
+  --text-ui: 0.8125rem;
+  --text-ui--line-height: 1.5;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.5;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.7;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.25;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  --background: #f6f6f8;
+  --foreground: #0b0b0c;
+  --stage: #ececee;
+  --surface: #ffffff;
+  --muted: #f0f0f2;
+  --muted-foreground: #66666e;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --brand: #5b6cff;
+  --ring: #3291ff;
+
+  /* Panels and hairlines of the app shell (plain elements, not glass). */
+  --panel: rgba(255, 255, 255, 0.62);
+  --panel-border: rgba(10, 14, 30, 0.08);
+  --hairline: rgba(10, 14, 30, 0.06);
+  --text-strong: #101014;
+  --text-soft: rgba(16, 16, 22, 0.62);
+  --text-faint: rgba(16, 16, 22, 0.42);
+  --aurora-1: rgba(139, 124, 255, 0.72);
+  --aurora-2: rgba(125, 211, 252, 0.62);
+  --aurora-3: rgba(249, 168, 212, 0.55);
+  --aurora-4: rgba(167, 243, 208, 0.5);
+  --aurora-base: #eef1fb;
+  --shimmer-1: #4f46e5;
+  --shimmer-2: #a21caf;
+  --shimmer-3: #0369a1;
+}
+
+[data-theme='dark'] {
+  --background: #07080c;
+  --foreground: #f4f4f5;
+  --stage: #0b0d14;
+  --surface: #0d0e10;
+  --muted: #131416;
+  --muted-foreground: #8e8f98;
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --brand: #8b93ff;
+  --ring: #3291ff;
+
+  --panel: rgba(255, 255, 255, 0.035);
+  --panel-border: rgba(255, 255, 255, 0.075);
+  --hairline: rgba(255, 255, 255, 0.06);
+  --text-strong: #f6f6f8;
+  --text-soft: rgba(244, 244, 248, 0.66);
+  --text-faint: rgba(244, 244, 248, 0.42);
+  --aurora-1: rgba(109, 94, 252, 0.92);
+  --aurora-2: rgba(34, 211, 238, 0.7);
+  --aurora-3: rgba(244, 114, 182, 0.62);
+  --aurora-4: rgba(52, 211, 153, 0.5);
+  --aurora-base: #06070c;
+  --shimmer-1: #a5b4ff;
+  --shimmer-2: #f0abfc;
+  --shimmer-3: #7dd3fc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-stage: var(--stage);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-brand: var(--brand);
+  --color-ring: var(--ring);
+  --color-panel: var(--panel);
+  --color-panel-border: var(--panel-border);
+  --color-hairline: var(--hairline);
+  --color-strong: var(--text-strong);
+  --color-soft: var(--text-soft);
+  --color-faint: var(--text-faint);
+}
+
+@layer base {
+  :root {
+    /* What the controls' glass bends where nothing is drawn: the stage they sit on. */
+    --glass-surface: var(--stage);
+    color-scheme: light dark;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--aurora-base);
+    color: var(--text-strong);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow: hidden;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 30%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  button,
+  a,
+  [role='button'],
+  [role='slider'],
+  [role='switch'],
+  [role='tab'] {
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Thin, quiet scrollbars inside panels. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--text-strong) 22%, transparent) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text-strong) 18%, transparent);
+  }
+}
+
+/* Press: the kit's own press feedback, for plain buttons of the shell. */
+@utility press {
+  transition-property: color, background-color, border-color, box-shadow, opacity, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+  &:not(:disabled):active {
+    scale: 0.96;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:not(:disabled):active {
+      scale: 1;
+    }
+  }
+}
+
+/* ── The aurora behind the glass ────────────────────────────────────────────
+   The engine paints the DOM behind a control: background colours and radial
+   gradients are seen, CSS filters are not. So the colour fields are soft
+   gradients, never `filter: blur()`. */
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  animation: aurora-drift var(--dur, 38s) var(--ease-in-out) infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes aurora-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(var(--dx, 4%), var(--dy, -6%), 0) scale(1.12);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.live-dot {
+  animation: pulse-ring 2.4s var(--ease-out) infinite;
+}
+
+@keyframes shimmer-text {
+  to {
+    background-position: 200% center;
+  }
+}
+.text-shimmer {
+  background: linear-gradient(90deg, var(--shimmer-1) 10%, var(--shimmer-2) 34%, var(--shimmer-3) 58%, var(--shimmer-1) 82%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-text 8s linear infinite;
+}
+
+/* ── 页面切换 ───────────────────────────────────────────────────────────────
+   旧页面淡出、新页面淡入并略微上浮；都在 150–300 ms 内，用同一条缓动。 */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes page-leave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.page-enter {
+  animation: page-enter 260ms var(--ease-out) both;
+}
+.page-leave {
+  animation: page-leave 170ms ease-in both;
+}
+
+/* 电平表每 100 ms 变一次，用很短的过渡抹平跳变。 */
+.meter-cell {
+  transition:
+    background-color 70ms linear,
+    opacity 70ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob,
+  .live-dot,
+  .text-shimmer,
+  .page-enter,
+  .page-leave {
+    animation: none;
+  }
+}
+
+/* 设置里的「减少动态效果」开关：与系统设置同效。 */
+[data-motion='reduced'] .aurora-blob,
+[data-motion='reduced'] .live-dot,
+[data-motion='reduced'] .text-shimmer,
+[data-motion='reduced'] .page-enter,
+[data-motion='reduced'] .page-leave {
+  animation: none;
+}
+
+/* A faint technical grid over the aurora: one repeating gradient, no filter. */
+.grid-veil {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--text-strong) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text-strong) 6%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(120% 80% at 50% 0%, #000 10%, transparent 70%);
+}

@@ -1,0 +1,29 @@
+# mesh-relay（Cloudflare Worker）的部署配置示例。
+# 用法：把 worker.js 与本文件放进同一个目录，按下面的注释改好，然后执行 `npx wrangler deploy`。
+# 需要本机已经登录过 wrangler（`npx wrangler login`）。
+
+name = "mesh-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# 想用自己的域名就取消注释并改成你的（zone_name 必须是这个域名在 Cloudflare 上托管的站点）。
+# 不写这一行的话，部署后用 `npx wrangler deploy` 输出里的 *.workers.dev 地址。
+# routes = [{ pattern = "relay.example.com/*", zone_name = "example.com" }]
+
+[observability]
+enabled = false
+
+# 可选环境变量。
+# [vars]
+# STUN_SERVERS = "stun:stun.example.com:3478,stun:stun2.example.com:3478"
+# APP_URL = "https://app.example.com"
+
+# 房间用的 Durable Object：一个公开房间号对应一个实例，同一个房间的两台设备一定落在同一个实例里。
+[[durable_objects.bindings]]
+name = "ROOM_DO"
+class_name = "RoomDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomDO"]
