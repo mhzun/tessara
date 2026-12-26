@@ -11,3 +11,7 @@ dist/
 .trae-html-share-packages/
 .workbuddy-ai/
 /package-lock.json
+
+# local production deploy configs (real ids)
+wrangler.production.toml
+wrangler.*.local.toml
